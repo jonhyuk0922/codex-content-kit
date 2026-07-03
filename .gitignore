@@ -1,0 +1,15 @@
+# OS / 에디터
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+
+# OMC / 세션 상태 (배포 대상 아님)
+.omc/
+*.tmp
+
+# 강사가 로컬에서 갱신하는 캐시 실데이터는 커밋 가능하나,
+# 대용량/민감 데이터를 넣게 되면 아래를 활성화
+# instructor-skills/competitor-content/assets/cache/*.json
