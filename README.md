@@ -1,100 +1,135 @@
-# codex-content-kit
+# 🍋 codex-content-kit
 
-생성형 AI 상품 콘텐츠 메이킹 워크숍용 **Codex 스킬 세트**.
-브랜드 톤과 디자인 시스템을 미리 박아 넣어, "백지에서 시작"하지 않고
-**카피 → 이미지 → 웹페이지 → 배포(Netlify)** 까지 한 흐름으로 완주하도록 설계했습니다.
-
-> 설계 철학 — **AI가 90%를 뽑고 사람이 10%를 디렉팅**합니다. 메시지를 고르고, 이미지를 교체하고, 문구를 다듬습니다. "한 줄 치니 다 나왔다"가 아니라 **"내가 만들었다"** 는 감각을 남깁니다.
+> **디자이너도 개발자도 없이, 상품 하나로 카피 → 이미지 → 웹페이지 → 공개 URL까지 오늘 안에.**
+> 브랜드 톤·디자인 규칙을 미리 담아 둔 Codex 스킬 세트입니다.
 
 ---
 
-## 빠른 시작 (학생 · Windows)
+## 이게 뭔가요?
 
+처음부터 백지에 쓰지 않습니다. **톤·금지어·디자인이 이미 박힌 '스킬'** 에서 출발해서, AI가 90%를 만들고 **당신은 10%만 고르고 다듬습니다.**
+
+- 카피 초안이 필요하다 → `brand-voice` 가 톤 지킨 헤드라인 3안을 줍니다.
+- 웹페이지가 필요하다 → `team-webpage` 가 배포 가능한 HTML 한 장을 만듭니다.
+- 한 번에 다 → `product-page` 가 브리프 하나로 초안까지 끌고 갑니다.
+
+> "한 줄 쳤더니 다 나왔다"가 아니라 **"내가 디렉팅했다"** 는 감각을 남기는 게 목적입니다.
+
+---
+
+## 🎯 오늘 손에 남는 것
+
+1. **공개 URL 1개** — 휴대폰에서도 열리는, 배포된 내 상품 페이지
+2. **재사용 팀 스킬** — 다음 신제품 때 브리프만 갈아 끼우면 반나절
+
+---
+
+## 🚀 빠른 시작 — 학생용 (Windows)
+
+**① GitHub에서 키트 받기**
 ```powershell
 git clone https://github.com/jonhyuk0922/codex-content-kit.git
 cd codex-content-kit
+```
+> `git` 이 아직 없으면: 이 페이지 우측 상단 **Code ▸ Download ZIP** 으로 받아 압축을 풀어도 됩니다.
+
+**② 도구 + 스킬 한 번에 설치**
+```powershell
 powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 ```
+`git`·`node` 설치 → 스킬을 `~/.codex/skills` 로 복사 → 샘플 `product-brief.md` 를 바탕화면 `workshop` 폴더로 복사합니다.
 
-`bootstrap.ps1` 이 하는 일: `git`·`node` 설치 → `skills/` 를 `~/.codex/skills` 로 복사 → 샘플 `product-brief.md` 를 바탕화면 `workshop` 폴더로 복사.
-그다음 **Codex를 재시작**하고 `/skills` 입력 → `brand-voice · team-webpage · product-page` **3종이 보이면 정상**입니다.
+**③ Codex 재시작 → 확인**
+```
+/skills
+```
 
-> macOS 등 PowerShell이 없으면 수동 복사: `mkdir -p ~/.codex/skills && cp -R skills/* ~/.codex/skills/` 후 Codex 재시작.
-
-첫 작동 확인 — 바탕화면 `workshop` 폴더에서 Codex 실행 후:
-
+**④ 첫 카피 뽑아 보기** (바탕화면 `workshop` 폴더에서 Codex 실행)
 ```
 brand-voice 스킬로 product-brief.md 의 상품 헤드라인 3개 뽑아줘
 ```
 
-자세한 설치·에러 대응은 **[INSTALL.md](INSTALL.md)** · **[ERROR-GALLERY.md](ERROR-GALLERY.md)** · 현장 안내 **[ARRIVAL.md](ARRIVAL.md)** 참고.
+> 🍎 **macOS** 는 PowerShell 대신: `mkdir -p ~/.codex/skills && cp -R skills/* ~/.codex/skills/` 후 Codex 재시작.
 
 ---
 
-## 무엇이 들어 있나
+## ✅ 잘 됐는지 확인
+
+`/skills` 에 아래 **3종이 보이면 정상**입니다.
+
+| 스킬 | 하는 일 |
+|---|---|
+| `brand-voice` | 톤·금지어 지킨 카피(헤드라인 3안·SNS·PR) |
+| `team-webpage` | 카피+이미지 → 배포 가능한 단일 HTML |
+| `product-page` | 브리프 하나로 카피·이미지·페이지 한 번에 |
+
+> `competitor-content` · `notebooklm` 2종은 **안 보이는 게 정상**입니다 — 외부 API 키·구글 인증이 필요해 강사 시연용으로 [`instructor-skills/`](instructor-skills/) 에 따로 뒀습니다.
+
+---
+
+## 🔁 오늘의 흐름
+
+```
+카피(brand-voice) → 이미지(hero 1장) → 웹페이지(team-webpage) → 배포(Netlify Drop)
+```
+
+1. **카피** — 톤·금지어는 브리프에서 고정, 헤드라인은 항상 3안.
+2. **이미지** — hero 1장. 막히면 `--accent` 한 색 배경으로 즉시 대체.
+3. **웹페이지** — 바꾸는 건 **내용 + `--accent` 한 색**뿐(팀 디자인은 고정).
+4. **배포** — `index.html` **파일 하나**를 [app.netlify.com/drop](https://app.netlify.com/drop) 에 끌어놓으면 계정 없이 공개 URL.
+
+단계별 복붙 프롬프트는 [`skills/_shared/references/prompts.md`](skills/_shared/references/prompts.md) 에 **의미 / 본인 업무 / 바꿔 끼우는 자리** 3요소와 함께 있습니다.
+
+---
+
+## 🎨 내 상품·작품으로 바꾸기
+
+[`sample/product-brief.md`](sample/product-brief.md) 의 제품 정보·브랜드 보이스·금지어를 **내 것 한 줄씩** 갈아 끼우면 전 스킬이 그 톤을 그대로 씁니다.
+
+- IP 전이 예시: [`sample/product-brief-webtoon.md`](sample/product-brief-webtoon.md) (신작 웹툰 「달빛 용병단」) — 담당 작품·캐릭터 굿즈로 그대로 응용.
+
+---
+
+## 🧑‍🏫 강사용 — 시연 스킬 설치
+
+```powershell
+Copy-Item ".\instructor-skills\*" "$env:USERPROFILE\.codex\skills" -Recurse -Force
+$env:TAVILY_API_KEY = "tvly-..."   # competitor-content 검색용 · https://app.tavily.com
+```
+
+- `competitor-content` — 키·망이 막히면 [`instructor-skills/competitor-content/assets/cache/`](instructor-skills/competitor-content/assets/cache/) 의 사전 캐시 JSON으로 폴백. **D-1에 실데이터로 갱신** 권장.
+- `notebooklm` — 구글 인증 필요. 전용 데모 계정 + 15분 녹화본을 폴백으로.
+- 강사 사전 점검은 [`OPS-CHECKLIST.md`](OPS-CHECKLIST.md), 현장 입장 안내는 [`ARRIVAL.md`](ARRIVAL.md).
+
+---
+
+## 📦 폴더 구성
 
 ```
 codex-content-kit/
-├─ bootstrap.ps1          # 도구 설치 + 스킬 복사 (Windows, 사람이 직접 실행)
-├─ INSTALL.md             # 0층(앱·로그인) → 1층(도구) → 2층(스킬) 설치 가이드
-├─ ARRIVAL.md             # 현장 입장 안내(다운로드 병렬화·짝꿍 페어링)
-├─ ERROR-GALLERY.md       # 증상 → 원인 → 대응 프롬프트
-├─ OPS-CHECKLIST.md       # 강사 T-7 ~ 당일 사전 점검
-├─ sample/
-│  ├─ product-brief.md            # 공통 샘플 — MOOB Sparkle (브랜드 보이스 내장)
-│  ├─ product-brief-webtoon.md    # 전이 예시 — 신작 웹툰 「달빛 용병단」
-│  └─ sample-output/index.html    # 완성 목적지 데모(먼저 보여주는 결과물)
-├─ skills/                # ★ 학생 실습 스킬 (bootstrap이 자동 설치)
-│  ├─ brand-voice/        #   톤·금지어 박힌 카피 3안 생성
-│  ├─ team-webpage/       #   카피+이미지 → 단일 HTML (팀 공통 디자인)
-│  ├─ product-page/       #   브리프 하나로 한 번에 (오케스트레이터·구제 경로)
-│  └─ _shared/            #   단계별 복붙 프롬프트(의미/본인업무/바꿔끼우는자리)
-└─ instructor-skills/     # ★ 강사 시연용 (API 키·인증 필요, 자동 설치 안 함)
-   ├─ competitor-content/ #   경쟁사 메시지·포지셔닝 비교표 (Tavily 검색 스크립트 포함)
-   └─ notebooklm/         #   핵심 주장 근거 검증(팩트체크)
+├─ bootstrap.ps1          도구 설치 + 스킬 복사 (Windows)
+├─ INSTALL.md             0층(앱·로그인) → 1층(도구) → 2층(스킬)
+├─ ARRIVAL.md             현장 입장 안내
+├─ ERROR-GALLERY.md       막히면 여기부터
+├─ OPS-CHECKLIST.md       강사 사전 점검
+├─ sample/                MOOB Sparkle · 웹툰 브리프 · 완성 데모
+├─ skills/                학생 실습 3종 (bootstrap이 설치)
+└─ instructor-skills/     강사 시연 2종 (API·인증 필요)
 ```
-
-### 스킬 5종 한눈에
-
-| 스킬 | 무엇을 | 구분 |
-|---|---|---|
-| `brand-voice` | 톤·금지어 고정 카피(헤드라인 3안·SNS·PR) | 학생 실습 |
-| `team-webpage` | 카피+이미지를 배포 가능한 단일 HTML로 | 학생 실습 |
-| `product-page` | 브리프 → 카피·이미지·페이지 한 번에 | 학생 실습 |
-| `competitor-content` | 경쟁사/경쟁작 포지셔닝 비교표 + 갭 도출 | 강사 시연 |
-| `notebooklm` | 핵심 주장이 출처상 사실인지 검증 | 강사 시연 |
-
-학생 화면에 **3종만** 보이는 게 정상입니다 — 강사 시연 2종은 외부 API 키/구글 인증이 필요해 현장 마찰을 줄이려 `instructor-skills/` 로 분리했습니다.
 
 ---
 
-## 강사용 — 시연 스킬 설치
+## 🆘 막히면
 
-```powershell
-# 2종을 추가로 설치
-Copy-Item ".\instructor-skills\*" "$env:USERPROFILE\.codex\skills" -Recurse -Force
-# competitor-content 는 Tavily 검색 키가 필요
-$env:TAVILY_API_KEY = "tvly-..."   # https://app.tavily.com 에서 발급
-```
+먼저 [**ERROR-GALLERY.md**](ERROR-GALLERY.md) 에서 증상을 찾으세요. 자주 나오는 것:
 
-- `competitor-content` 는 키가 없거나 망이 막히면 `assets/cache/` 의 사전 캐시 JSON으로 폴백합니다. **D-1에 실데이터로 캐시를 갱신**해 두면 당일 API가 막혀도 시연됩니다(자세히는 `instructor-skills/competitor-content/assets/cache/README.md`).
-- `notebooklm` 은 구글 인증이 필요하니 전용 데모 계정으로 사전 로그인하고, 15분 녹화본을 폴백으로 비치하세요.
+| 증상 | 대응 |
+|---|---|
+| `/skills` 에 아무것도 없다 | Codex 재시작 → 그래도 없으면 스킬이 `~/.codex/skills` 에 복사됐는지 확인 |
+| Netlify에 폴더가 통째로 올라감 | 올릴 건 **파일 하나** `index.html`. 폴더 말고 그 파일만 |
+| 이미지 생성이 계속 막힘 | 고민 말고 `--accent` **색블록 hero** 로 전환 (이미지 0장으로도 성립) |
 
----
-
-## 카피 → 이미지 → 웹페이지 → 배포
-
-1. **카피** — `brand-voice` 로 헤드라인 3안·서브·본문·CTA (톤·금지어는 브리프에서 고정).
-2. **이미지** — 브리프의 이미지 방향대로 hero 1장. 막히면 `--accent` 색블록으로 즉시 성립.
-3. **웹페이지** — `team-webpage` 로 단일 HTML(`index.html`). 바꾸는 건 내용 + `--accent` 한 색뿐(팀 일관성).
-4. **배포** — `index.html` 파일 하나를 [app.netlify.com/drop](https://app.netlify.com/drop) 에 끌어놓으면 계정 없이 공개 URL.
-
-단계별 복붙 프롬프트와 **복붙 3요소(의미 / 본인 업무 / 바꿔 끼우는 자리)** 는 `skills/_shared/references/prompts.md` 에 있습니다.
-
-## 내 상품/작품으로 바꾸기
-
-`sample/product-brief.md` 의 제품 정보·브랜드 보이스·금지어를 **내 것 한 줄씩** 갈아 끼우면 전 스킬이 그 톤을 그대로 씁니다.
-IP 전이 예시는 `sample/product-brief-webtoon.md`(신작 웹툰 「달빛 용병단」) 참고 — 같은 흐름을 담당 작품·캐릭터 굿즈로 그대로 돌려볼 수 있습니다.
+> **원칙:** 에러 메시지는 외우지 말고 **그대로 Codex/Claude에 붙여넣어** 고칩니다.
 
 ---
 
