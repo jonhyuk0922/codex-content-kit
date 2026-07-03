@@ -6,10 +6,15 @@
 
 1. **Codex 앱 다운로드부터 시작** — 브라우저에서 Codex(ChatGPT) 데스크톱 앱을 받습니다. 받는 데 몇 분 걸립니다.
 2. **ChatGPT 로그인** — 설치되면 본인 ChatGPT 계정으로 로그인합니다.
-3. **강사 신호 때 스킬 설치** — 받은 폴더에서 PowerShell 한 줄:
+3. **강사 신호 때 키트 받고 설치** — PowerShell에 순서대로. 받은 폴더를 `workshop` 으로 이름 바꿔 그대로 작업 폴더로 씁니다:
    ```powershell
+   cd ~\Desktop
+   git clone https://github.com/jonhyuk0922/codex-content-kit.git
+   Rename-Item codex-content-kit workshop
+   cd workshop
    powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
    ```
+   부트스트랩이 `git`·`node` 설치 + 스킬을 `~/.codex/skills` 로 복사 + `product-brief.md` 를 workshop 루트에 둡니다.
 4. **`/skills`로 3종 확인** — Codex를 재시작하고 `/skills` 입력. `brand-voice`, `team-webpage`, `product-page` 3종이 보이면 준비 끝.
 
 ## 알아두면 편한 것

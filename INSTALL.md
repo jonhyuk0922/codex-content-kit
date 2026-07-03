@@ -23,15 +23,23 @@
 
 ---
 
-## 1층. 도구 설치 (한 방)
+## 1층. 키트 받고 도구 설치 (한 방)
 
-가장 쉬운 방법 — 이 repo를 받은 폴더에서 `bootstrap.ps1` 실행:
+키트를 GitHub에서 받아 **폴더 이름을 `workshop` 으로 바꾼 뒤**, 그 안에서 부트스트랩을 실행합니다. PowerShell에 순서대로:
 
 ```powershell
+cd ~\Desktop
+git clone https://github.com/jonhyuk0922/codex-content-kit.git
+Rename-Item codex-content-kit workshop
+cd workshop
 powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 ```
 
-`bootstrap.ps1` 이 하는 일: `git`, `node`를 `winget`으로 설치(관리자 권한이 없으면 자동으로 `--scope user` 재시도) → 스킬을 `~/.codex/skills` 로 복사 → 샘플 `product-brief.md`를 바탕화면 `workshop` 폴더로 복사. (`python`은 이 동선에서 미사용이라 기본 설치하지 않음.)
+- **앞 네 줄** — 키트를 받아 폴더 이름을 `workshop` 으로 바꾸고 그 안으로 들어갑니다. 받은 폴더가 그대로 작업 폴더가 됩니다(폴더가 하나뿐이라 경로가 엇갈리지 않습니다).
+- **마지막 줄(부트스트랩)** 이 하는 일: `git`·`node` 를 `winget` 으로 설치(관리자 권한 없으면 자동 `--scope user` 재시도) → **스킬을 `~/.codex/skills` 로 복사(= 스킬 설치)** → 샘플 `product-brief.md` 를 `workshop` 루트에 둡니다. (`python` 은 미사용이라 기본 설치하지 않습니다.)
+
+> **`~\Desktop` 이 없다고 나오면**(원드라이브 사용): `cd ~\OneDrive\Desktop` 로 바꾸거나, 그냥 현재 위치에서 clone·이름변경 후 그 폴더를 workshop 으로 씁니다(위치는 상관없습니다 — 부트스트랩은 자기 폴더 기준으로 동작합니다).
+> **git 이 아직 없어 clone 이 안 되면**: GitHub의 **Download ZIP** 또는 강사 **USB**로 폴더를 받아 `workshop` 으로 이름 바꾸고, 그 폴더에서 **마지막 줄만** 실행합니다(부트스트랩이 git까지 깔아 줍니다).
 
 ### 수동으로 할 경우
 
@@ -61,12 +69,12 @@ git --version ; node --version
 
 ## 2층. 스킬 설치
 
-`bootstrap.ps1` 을 돌렸다면 이미 복사돼 있습니다. 수동이면:
+스킬 설치 = 키트의 `skills\` 3개 폴더를 **Codex가 스킬을 읽는 자리(`~/.codex/skills`)로 복사**하는 것입니다. `bootstrap.ps1` 을 돌렸다면 이미 복사돼 있습니다. 수동으로 하려면 workshop 폴더에서:
 
 ```powershell
 $dst = "$env:USERPROFILE\.codex\skills"
 New-Item -ItemType Directory -Force -Path $dst | Out-Null
-Copy-Item ".\skills\*" $dst -Recurse -Force
+Copy-Item ".\skills\brand-voice",".\skills\team-webpage",".\skills\product-page" $dst -Recurse -Force
 ```
 
 그다음 **Codex를 재시작**하고 확인:
@@ -75,13 +83,13 @@ Copy-Item ".\skills\*" $dst -Recurse -Force
 /skills
 ```
 
-`/skills` 에 `brand-voice`, `team-webpage`, `product-page` **3종이 보이면 정상**입니다. (강사 시연용 `competitor-content`·`notebooklm` 2종은 학생 자동설치(bootstrap)에는 미포함 — 참석자 화면엔 3종만 보이는 게 정상입니다. 이 2종은 강사용 `instructor-skills/` 폴더에 따로 들어 있습니다.)
+`/skills` 에 `brand-voice`, `team-webpage`, `product-page` **3종이 보이면 정상**입니다. (강사 시연용 `competitor-content`·`notebooklm` 2종은 이 키트에 미포함이라 참석자 화면에는 안 보이는 게 맞습니다.)
 
 ---
 
 ## 3. 첫 실행 (작동 확인)
 
-먼저 바탕화면 **`workshop` 폴더**에서 Codex를 실행하고, `product-brief.md`를 그 폴더에 둡니다. (임의 폴더에서 켜면 파일을 못 찾습니다. 부트스트랩이 이미 `product-brief.md`를 `workshop`에 복사해 둡니다.)
+**`workshop` 폴더(방금 이름 바꾼 그 폴더)** 에서 Codex를 실행합니다. `product-brief.md` 는 부트스트랩이 이미 그 폴더 루트에 뒀습니다. (다른 폴더에서 켜면 파일을 못 찾습니다.)
 
 Codex에 입력:
 

@@ -26,18 +26,21 @@
 
 ## 🚀 빠른 시작 — 학생용 (Windows)
 
-**① GitHub에서 키트 받기**
+**① GitHub에서 키트 받기 → 폴더 이름을 `workshop` 으로**
 ```powershell
+cd ~\Desktop
 git clone https://github.com/jonhyuk0922/codex-content-kit.git
-cd codex-content-kit
+Rename-Item codex-content-kit workshop
+cd workshop
 ```
-> `git` 이 아직 없으면: 이 페이지 우측 상단 **Code ▸ Download ZIP** 으로 받아 압축을 풀어도 됩니다.
+> 받은 폴더를 그대로 **작업 폴더(`workshop`)** 로 씁니다 — clone 경로와 실습 폴더가 하나라 경로가 엇갈리지 않습니다.
+> `git` 이 아직 없으면: 우측 상단 **Code ▸ Download ZIP** 으로 받아 압축을 풀고, 폴더 이름을 `workshop` 으로 바꿉니다.
 
 **② 도구 + 스킬 한 번에 설치**
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\bootstrap.ps1
 ```
-`git`·`node` 설치 → 스킬을 `~/.codex/skills` 로 복사 → 샘플 `product-brief.md` 를 바탕화면 `workshop` 폴더로 복사합니다.
+`git`·`node` 설치 → **SKILL.md 가 있는 스킬 3종만** `~/.codex/skills` 로 복사(= 스킬 설치) → 샘플 `product-brief.md` 를 **`workshop` 루트**에 둡니다.
 
 **③ Codex 재시작 → 확인**
 ```
@@ -78,7 +81,7 @@ brand-voice 스킬로 product-brief.md 의 상품 헤드라인 3개 뽑아줘
 3. **웹페이지** — 바꾸는 건 **내용 + `--accent` 한 색**뿐(팀 디자인은 고정).
 4. **배포** — `index.html` **파일 하나**를 [app.netlify.com/drop](https://app.netlify.com/drop) 에 끌어놓으면 계정 없이 공개 URL.
 
-단계별 복붙 프롬프트는 [`skills/_shared/references/prompts.md`](skills/_shared/references/prompts.md) 에 **의미 / 본인 업무 / 바꿔 끼우는 자리** 3요소와 함께 있습니다.
+단계별 복붙 프롬프트는 [`prompts.md`](prompts.md) 에 **의미 / 본인 업무 / 바꿔 끼우는 자리** 3요소와 함께 있습니다.
 
 ---
 
@@ -112,6 +115,7 @@ codex-content-kit/
 ├─ ARRIVAL.md             현장 입장 안내
 ├─ ERROR-GALLERY.md       막히면 여기부터
 ├─ OPS-CHECKLIST.md       강사 사전 점검
+├─ prompts.md             단계별 복붙 프롬프트 (의미/본인업무/바꿔끼우기)
 ├─ sample/                MOOB Sparkle · 웹툰 브리프 · 완성 데모
 ├─ skills/                학생 실습 3종 (bootstrap이 설치)
 └─ instructor-skills/     강사 시연 2종 (API·인증 필요)

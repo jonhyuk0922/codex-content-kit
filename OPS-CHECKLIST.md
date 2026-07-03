@@ -19,7 +19,7 @@
 ## D-1 · 현장 패키지·폴백 확정
 
 - [ ] **Codex 이미지 생성 이진 검증** — 강사 본인 계정에서 hero 이미지가 실제로 생성되는지 확인. **안 되면 모듈 05를 색블록(`--accent`) hero 기본으로 전환**
-- [ ] **`$RepoUrl` 실주소 확정** — `bootstrap.ps1`의 플레이스홀더를 실제 repo 주소로 바꾸고 도달성 확인(clone 실패 지뢰 제거)
+- [ ] **clone repo 최신화·도달성 확정** — 학생이 `git clone` 하는 `github.com/jonhyuk0922/codex-content-kit` 에 **이번 최신 키트(스킬 3종·bootstrap·문서)가 push됐는지** 확인 + 현장 망에서 실제 clone 되는지 확인. (bootstrap은 받은 폴더의 로컬 `skills/`를 복사하므로 repo 주소 설정은 불필요 — `$RepoUrl` 제거됨)
 - [ ] **스킬 ZIP USB 백업** — github 차단 대비. USB·공유드라이브 양쪽에
 - [ ] **도입용 MOOB 완성 페이지 사전 배포** — 모듈 01 라이브 데모용 **실 Netlify URL** 확보(정적 이미지보다 강한 '목적지 먼저' 앵커). 모바일 뷰도 미리 확인
 - [ ] **competitor / notebooklm 데모 캐시 + 녹화** — 당일 아침 라이브 1회 돌려 출력(경쟁사 비교표·근거 요약) 파일 캐시 + 15분 데모 녹화본 1개 비치. 전용 데모 구글계정으로 사전 로그인(개인계정·2FA 노출 회피)
